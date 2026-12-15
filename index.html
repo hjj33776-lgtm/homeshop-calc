@@ -342,6 +342,9 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
 @media (prefers-reduced-motion:reduce){.hero-orb{animation:none}.hero-orb i{animation:none}}
 
 
+
+
+
 /* ── 8종 패밀리 바(라이트) ── */
 .pf-family{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}
 .pf-tool{display:flex;align-items:center;gap:9px;padding:10px;border-radius:13px;background:#fff;
@@ -354,7 +357,19 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-tool.is-here{border-color:var(--brand-3,#2b6b93);background:var(--bg-2);box-shadow:inset 0 0 0 1px rgba(43,107,147,.12)}
 @media (min-width:760px){.pf-family{grid-template-columns:repeat(8,minmax(0,1fr))}}
-@media (max-width:520px){.pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){
+  .pf-family{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-tool{padding:9px 10px;gap:8px}
+  .pf-mark svg{width:26px;height:26px}
+  .pf-txt b{font-size:12.2px}
+  .pf-txt i{font-size:9.6px}
+}
+@media (max-width:390px){
+  .pf-tool{padding:8px 9px;gap:7px}
+  .pf-mark svg{width:24px;height:24px}
+  .pf-txt b{font-size:11.8px}
+  .pf-txt i{font-size:9px}
+}
 
 /* ── 반응형 표: 600px 이하에서 카드형으로 ── */
 @media (max-width:600px){
