@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실구매가 — 홈쇼핑 실구매가 계산기 | 방송가에서 내 카드값까지 3초</title>
+<meta name="description" content="방송가·앱할인·쿠폰·카드 청구할인·적립금·무이자 할부를 넣으면 실제 카드 청구금액과 적립 반영 체감 실구매가를 바로 계산합니다. 인터넷에서 본 가격과 비교하고 쿠팡·네이버 상품 검색까지. 무료, 회원가입·저장 없음.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hjj33776-lgtm.github.io/homeshop-calc/">
+<meta property="og:title" content="실구매가 — 홈쇼핑 실구매가 계산기">
+<meta property="og:description" content="방송가 → 할인 → 카드 청구금액 → 적립 반영 체감가. 인터넷에서 본 가격과 3초에 비교.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hjj33776-lgtm.github.io/homeshop-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0d2233">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230d2233'/%3E%3Cpath d='M13.5 11.5h8.2l6.8 6.8-8.2 8.2-6.8-6.8z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='17' cy='15' r='1.6' fill='%23f0c46a'/%3E%3Cpath d='M20.5 23.5v6.2m0 0-2.6-2.6m2.6 2.6 2.6-2.6' stroke='%23f0c46a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* 실구매가 — 홈쇼핑 실구매가 계산기. 외부 리소스 0, 시스템 폰트만. */
+:root{
+  --ink:#0f1720; --ink-2:#46525f; --muted:#7b8592; --faint:#9aa4b0;
+  --line:#e6e9ee; --line-2:#d5dae1;
+  --bg:#f4f6f8; --bg-2:#eef1f4; --surface:#fff;
+  --brand:#0d2233; --brand-2:#1b4d70; --brand-3:#2b6b93;
+  --gold:#b5822a; --gold-2:#f0c46a; --gold-soft:#fdf6e7;
+  --ok:#12704b; --ok-bg:#e9f6f0; --warn:#8a5210; --warn-bg:#fdf4e3; --danger:#b0392e;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --sh-1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);
+  --sh-2:0 18px 40px -24px rgba(16,24,40,.28),0 2px 8px rgba(16,24,40,.05);
+  --sh-3:0 30px 70px -30px rgba(13,34,51,.45);
+  --ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Helvetica Neue",Arial,"Liberation Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:
+  radial-gradient(1200px 420px at 50% -160px,#eaf0f5 0%,rgba(234,240,245,0) 70%),
+  var(--bg);
+  color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(43,107,147,.4);outline-offset:2px;border-radius:8px}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+@media (max-width:600px){.wrap{width:min(1180px,100% - 28px)}}
+.grow{flex:1}
+.hidden{display:none!important}
+
+/* ── top bar ── */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);border-bottom:1px solid rgba(230,233,238,.9);backdrop-filter:saturate(180%) blur(14px)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:11px 0;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand .mark{display:block;line-height:0;filter:drop-shadow(0 4px 10px rgba(13,34,51,.18));flex:0 0 auto}
+.brand-txt b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.brand-txt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.11em;color:var(--faint);margin-top:2px;text-transform:uppercase}
+.topnav{display:flex;gap:2px;margin-right:4px}
+.topnav a{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:7px 11px;border-radius:9px}
+.topnav a:hover{background:var(--bg-2);text-decoration:none;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;box-shadow:var(--sh-1)}
+.pill svg{color:var(--ok)}
+@media (max-width:980px){.topnav{display:none}}
+@media (max-width:760px){.pill{display:none}}
+@media (max-width:520px){
+  .brand-txt i{display:none}
+  .brand-txt b{font-size:15.5px}
+  .topbar-in{gap:8px}
+  #btnPrint{padding:7px 10px}
+}
+
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:11px;padding:10px 15px;font-size:14px;font-weight:650;text-decoration:none;box-shadow:var(--sh-1);transition:transform .12s ease,border-color .12s,background .12s,box-shadow .12s}
+.btn:hover{border-color:#b9c1cb;box-shadow:0 3px 10px rgba(16,24,40,.08);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--brand-2),var(--brand));border-color:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(13,34,51,.6)}
+.btn.primary:hover{background:linear-gradient(180deg,#215f88,var(--brand-2))}
+.btn.ghost{background:rgba(255,255,255,.7)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* ── hero ── */
+.hero{padding:44px 0 30px;max-width:780px}
+.kicker{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--brand-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:var(--sh-1)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(181,130,42,.16)}
+.hero h1{margin:0 0 16px;font-size:clamp(28px,4.8vw,46px);line-height:1.16;letter-spacing:-.045em;font-weight:800;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--brand);box-shadow:inset 0 -0.16em 0 rgba(240,196,106,.55);padding:0 1px}
+.lede{margin:0;font-size:16.5px;line-height:1.72;color:var(--ink-2);max-width:64ch;word-break:keep-all}
+.lede b{color:var(--ink);font-weight:700}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.trust svg{color:var(--ok)}
+@media (max-width:600px){.hero{padding:26px 0 18px}.lede{font-size:15.5px}}
+
+/* ── layout ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,404px);gap:20px;align-items:start;padding:6px 0 34px}
+@media (max-width:940px){.layout{grid-template-columns:1fr;gap:16px}}
+.col-input{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* ── panels ── */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1);min-width:0}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.panel-tools{display:flex;gap:6px}
+.panel h2{margin:0;font-size:17px;font-weight:750;letter-spacing:-.03em}
+.panel h2.sec{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--gold);text-transform:none;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (max-width:600px){.panel{padding:18px;border-radius:18px}}
+
+/* ── fields ── */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.field{display:block;margin:0 0 12px;min-width:0}
+.field:last-child{margin-bottom:0}
+.flabel{display:block;font-size:12.5px;font-weight:650;color:var(--ink-2);margin-bottom:7px;letter-spacing:-.01em}
+.flabel i{font-style:normal;font-weight:500;color:var(--faint);font-size:11.5px}
+.field input,.field select{width:100%;min-width:0;height:48px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:#b4bcc6}
+.field input:hover,.field select:hover{border-color:#bfc7d1}
+.field input:focus,.field select:focus{border-color:var(--brand-3);outline:none;box-shadow:0 0 0 4px rgba(43,107,147,.14)}
+.field.big input{height:60px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.field.big .flabel{font-size:13px}
+.money{position:relative;display:block}
+.money input{padding-right:40px;text-align:right;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.money em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:650;color:var(--faint);pointer-events:none}
+.select{position:relative;display:block}
+.select select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237b8592' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px;font-size:15px}
+.hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.hint b{color:var(--ink-2)}
+.hint.micro{font-size:11.5px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);margin-top:14px;cursor:pointer;line-height:1.55}
+.check input{margin:2px 0 0;width:17px;height:17px;flex:0 0 auto;accent-color:var(--brand-2)}
+.check i{font-style:normal;color:var(--faint);display:block;font-size:11.5px}
+
+/* ── segmented (iOS/Toss style) ── */
+.seg{display:flex;gap:3px;background:var(--bg-2);border-radius:12px;padding:3px;height:48px;align-self:start;margin-top:23px}
+.seg-b{flex:1;border:0;background:transparent;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
+.seg-b.on{background:#fff;color:var(--brand);box-shadow:0 1px 2px rgba(16,24,40,.1),0 1px 6px rgba(16,24,40,.06)}
+@media (max-width:560px){.seg{margin-top:0;margin-bottom:12px}}
+
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:380px){.search-row .btn{flex:1 1 100%}}
+
+/* ── result ── */
+.result{position:sticky;top:78px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:940px){.result{position:static}}
+.card-result{position:relative;overflow:hidden;background:linear-gradient(155deg,#0b1d2c 0%,#123a53 48%,#1b5578 100%);color:#fff;border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-3);isolation:isolate}
+.res-glow{position:absolute;inset:-40% -20% auto auto;width:280px;height:280px;background:radial-gradient(circle,rgba(240,196,106,.28),rgba(240,196,106,0) 65%);pointer-events:none;z-index:-1}
+.card-label{margin:0;font-size:10.5px;letter-spacing:.14em;font-weight:750;color:#a9c1d2;text-transform:uppercase}
+.big{margin:4px 0 0;font-size:clamp(34px,8vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.08;word-break:break-all;font-variant-numeric:tabular-nums;transition:color .2s}
+.big.bump{color:#ffe3a8}
+.card-sub{margin:8px 0 16px;font-size:13px;color:#c4d5e2}
+.card-sub b{color:#ffd98f;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.verdict{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:12px 13px;font-size:13.5px;line-height:1.55;font-weight:550;transition:background .2s,border-color .2s}
+.verdict.good{background:rgba(28,150,102,.22);border-color:rgba(130,235,190,.38);color:#dff9ee}
+.verdict.bad{background:rgba(190,70,50,.22);border-color:rgba(255,165,145,.4);color:#ffe3dd}
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.mini-grid>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:9px 10px;min-width:0}
+.mini-grid span{display:block;font-size:10.5px;color:#a8c0d1;font-weight:600}
+.mini-grid b{display:block;font-size:14px;font-weight:750;letter-spacing:-.02em;word-break:break-all;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;margin-top:18px}
+.actions .btn{flex:1;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none;backdrop-filter:blur(4px)}
+.actions .btn:hover{background:rgba(255,255,255,.2)}
+.actions .btn.primary{background:#fff;color:var(--brand);border-color:#fff}
+.actions .btn.primary:hover{background:#fff8ea}
+
+.card-break{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-1)}
+.card-break-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-break h3{margin:0;font-size:13.5px;font-weight:750;letter-spacing:-.02em}
+.chip{font-size:10.5px;font-weight:650;color:var(--muted);background:var(--bg-2);border-radius:999px;padding:3px 9px}
+table.break{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.break th,table.break td{padding:9px 0;text-align:right;vertical-align:top;word-break:break-all;font-variant-numeric:tabular-nums}
+table.break th{text-align:left;font-weight:500;color:var(--ink-2);width:57%;padding-right:10px;word-break:keep-all}
+table.break tr+tr{border-top:1px solid #f2f4f7}
+table.break td.minus{color:var(--danger)}
+table.break tr.sub th,table.break tr.sub td{font-weight:750;background:#fafbfc}
+table.break tr.sub th{padding-left:10px;border-left:3px solid var(--gold-2)}
+table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--brand);border-top:1.5px solid var(--line-2);font-size:14.5px}
+.notes{margin-top:12px}
+.note{font-size:12px;border-radius:10px;padding:9px 11px;margin-top:7px;background:var(--warn-bg);color:var(--warn);line-height:1.55;border:1px solid rgba(138,82,16,.12)}
+.note.ok{background:var(--ok-bg);color:var(--ok);border-color:rgba(18,112,75,.14)}
+.note.info{background:#eff5f9;color:#1c5375;border-color:rgba(28,83,117,.12)}
+
+/* ── guide ── */
+.guide{margin-bottom:30px}
+.guide-head{max-width:70ch;margin-bottom:20px}
+.guide-head h2{margin:0 0 6px;font-size:22px;letter-spacing:-.035em}
+.guide-head p{margin:0;font-size:14.5px;color:var(--muted)}
+.cards-5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:940px){.cards-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards-5{grid-template-columns:1fr}}
+.mini-card{background:#fbfcfd;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;position:relative}
+.mini-card .num{display:inline-block;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+.mini-card h3{margin:0 0 6px;font-size:14px;letter-spacing:-.02em;line-height:1.4}
+.mini-card p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+.acc{margin-top:12px;border-top:1px solid var(--line);padding-top:14px}
+.acc summary{cursor:pointer;font-size:13.5px;font-weight:750;color:var(--brand-2);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:16px;font-weight:700;color:var(--faint)}
+.acc[open] summary::after{content:"–"}
+.acc p,.acc ul{margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.68}
+
+/* ── footer ── */
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12.5px;color:var(--muted)}
+.foot-top{display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.foot-brand{display:flex;gap:11px;align-items:flex-start}
+.foot-brand .mark{line-height:0;margin-top:2px}
+.foot-brand p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.foot-brand b{font-size:14.5px;color:var(--ink);letter-spacing:-.02em}
+.foot-links{display:flex;gap:34px;flex-wrap:wrap}
+.foot-links h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:750}
+.foot-links a{display:block;font-size:12.5px;color:var(--ink-2);padding:2px 0}
+.foot .micro{font-size:11.5px;line-height:1.7;margin:0;max-width:80ch}
+
+/* ── sticky mobile summary ── */
+.sticky-num{display:none}
+@media (max-width:940px){
+  .sticky-num{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:45;background:linear-gradient(160deg,#0d2233,#173e5c);color:#fff;border-radius:16px;padding:11px 12px 11px 16px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 16px 40px -14px rgba(13,34,51,.7);border:1px solid rgba(255,255,255,.1)}
+  .sticky-num span{display:block;font-size:10.5px;color:#a9c1d2;font-weight:650;letter-spacing:.04em}
+  .sticky-num b{display:block;font-size:18px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .sticky-go{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:700;padding:8px 13px;border-radius:10px;text-decoration:none}
+  body{padding-bottom:78px}
+}
+
+/* ── toast ── */
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(14px);background:rgba(15,23,32,.94);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:70;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ── print ── */
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .no-print,.topbar,.hero,.col-input,.sticky-num,.toast,.guide,.foot{display:none!important}
+  .layout{display:block;padding:0}
+  .result{position:static;gap:10px}
+  .card-result{background:#fff;color:#000;border:1px solid #999;box-shadow:none;padding:14px;border-radius:8px}
+  .res-glow{display:none}
+  .card-label,.card-sub{color:#333}
+  .card-sub b{color:#000}
+  .big{font-size:26px;color:#000}
+  .verdict{background:#f6f6f6;border-color:#ccc;color:#000}
+  .mini-grid>div{background:#f6f6f6;border-color:#ddd;color:#000}
+  .mini-grid span{color:#444}
+  .actions{display:none}
+  .card-break{border:0;padding:0;box-shadow:none}
+  .note{background:#f6f6f6;color:#000;border-color:#ddd}
+  table.break tr.total th,table.break tr.total td{color:#000}
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="실구매가 홈">
+      <span class="mark">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4d70"/><stop offset="1" stop-color="#0b1c2b"/></linearGradient></defs>
+          <rect width="40" height="40" rx="12" fill="url(#hg)"/>
+          <path d="M13.5 11.5h8.2l6.8 6.8-8.2 8.2-6.8-6.8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="17" cy="15" r="1.6" fill="#f0c46a"/>
+          <path d="M20.5 23.5v6.2m0 0-2.6-2.6m2.6 2.6 2.6-2.6" stroke="#f0c46a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><b>실구매가</b><i>홈쇼핑 · REAL PRICE</i></span>
+    </a>
+    <span class="grow"></span>
+    <nav class="topnav" aria-label="도구">
+      <a href="#calc">계산기</a><a href="#guide">읽을거리</a>
+    </nav>
+    <span class="pill"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 저장·전송 없는 계산</span>
+    <button class="btn ghost sm" id="btnPrint" type="button">인쇄 / PDF</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero no-print">
+    <p class="kicker"><span class="dot"></span> 홈쇼핑 · 쿠팡 · 네이버 가격 비교</p>
+    <h1>방송가 129만원,<br><em>내 통장에서 나가는 돈</em>은?</h1>
+    <p class="lede">앱할인·쿠폰·카드 청구할인·적립금·무이자 할부를 한 화면에 넣으면 <b>실제 카드 청구금액</b>과 <b>적립까지 반영한 체감 실구매가</b>가 바로 나옵니다. 인터넷에서 본 가격과 붙여 보면 어느 쪽이 나은지 3초에 비교됩니다.</p>
+    <div class="trust">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 회원가입 없음</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 계산값 서버 전송 0</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-2 6h4zM19 8l-2 6h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 카드 청구서 기준</span>
+    </div>
+  </section>
+
+  <div class="layout" id="calc">
+
+    <!-- ───────── 입력 ───────── -->
+    <div class="col-input no-print">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>방송가</h2>
+          <div class="panel-tools">
+            <button class="btn ghost sm" id="btnExample" type="button">예시로 채우기</button>
+            <button class="btn ghost sm" id="btnReset" type="button">초기화</button>
+          </div>
+        </div>
+        <label class="field big">
+          <span class="flabel">방송가 <i>아래 혜택이 아직 반영되지 않은 판매가</i></span>
+          <span class="money"><input id="price" type="text" inputmode="numeric" placeholder="1,290,000" autocomplete="off"><em>원</em></span>
+        </label>
+        <p class="hint">배송비가 별도라면 아래 <b>비교</b> 항목의 배송비에 넣으세요. 방송가에 포함이면 0원.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">할인</h2>
+
+        <div class="row">
+          <label class="field">
+            <span class="flabel">앱·방송 할인</span>
+            <span class="money"><input id="appVal" type="text" inputmode="decimal" placeholder="10" autocomplete="off"><em id="appUnit">%</em></span>
+          </label>
+          <div class="seg" role="group" aria-label="앱 할인 단위">
+            <button class="seg-b on" type="button" data-mode="pct">퍼센트</button>
+            <button class="seg-b" type="button" data-mode="won">원</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="field"><span class="flabel">즉시할인 <i>방송 화면 즉시할인</i></span>
+            <span class="money"><input id="instant" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><em>원</em></span>
+          </label>
+          <label class="field"><span class="flabel">쿠폰</span>
+            <span class="money"><input id="coupon" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><em>원</em></span>
+          </label>
+        </div>
+        <p class="hint micro">즉시할인이 <b>일시불 조건</b>이면 무이자 할부에서 빠질 수 있습니다. 그때는 할부를 고른 뒤 금액을 직접 빼세요.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">카드</h2>
+        <div class="row">
+          <label class="field"><span class="flabel">카드 청구할인</span>
+            <span class="money"><input id="cardRate" type="text" inputmode="decimal" placeholder="5" autocomplete="off"><em>%</em></span>
+          </label>
+          <label class="field"><span class="flabel">청구할인 상한</span>
+            <span class="money"><input id="cardCap" type="text" inputmode="numeric" placeholder="상한 없으면 0" autocomplete="off"><em>원</em></span>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field"><span class="flabel">최소 결제금액</span>
+            <span class="money"><input id="cardMin" type="text" inputmode="numeric" placeholder="조건 없으면 0" autocomplete="off"><em>원</em></span>
+          </label>
+          <label class="field"><span class="flabel">무이자 할부</span>
+            <span class="select"><select id="months">
+              <option value="1">일시불</option>
+              <option value="2">2개월</option>
+              <option value="3">3개월</option>
+              <option value="4">4개월</option>
+              <option value="5">5개월</option>
+              <option value="6">6개월</option>
+              <option value="10">10개월</option>
+              <option value="12">12개월</option>
+              <option value="18">18개월</option>
+              <option value="24">24개월</option>
+            </select></span>
+          </label>
+        </div>
+        <label class="check"><input id="cardOnShipping" type="checkbox">
+          <span>배송비도 청구할인 대상에 포함 <i>카드사 행사 기준에 따라 다릅니다</i></span>
+        </label>
+        <label class="check"><input id="excludeCard" type="checkbox" checked>
+          <span>무이자 할부면 <b>카드 청구할인</b>을 0으로 계산 <i>카드사 약관에서 흔히 제외</i></span>
+        </label>
+        <label class="check"><input id="excludePoints" type="checkbox" checked>
+          <span>무이자 할부면 <b>적립</b>을 0으로 계산 <i>카드 포인트·마일리지가 제외되는 경우가 많음</i></span>
+        </label>
+        <p class="hint micro">판매처·카드사에서 <b>무이자 적용이 확인된 개월</b>만 고르세요. 부분 무이자 할부는 이 계산에 없습니다.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">적립금</h2>
+        <div class="row">
+          <label class="field"><span class="flabel">적립금 <i>포인트·마일리지</i></span>
+            <span class="money"><input id="points" type="text" inputmode="numeric" placeholder="32,450" autocomplete="off"><em>원</em></span>
+          </label>
+          <label class="field"><span class="flabel">실가치</span>
+            <span class="select"><select id="pointsValue">
+              <option value="100">100% · 현금처럼 씀</option>
+              <option value="80" selected>80% · 일부만 씀</option>
+              <option value="60">60% · 거의 못 씀</option>
+              <option value="0">0% · 안 쓸 것 같음</option>
+            </select></span>
+          </label>
+        </div>
+        <p class="hint">적립금은 종류에 따라 현금화 가능 여부·사용처·유효기간이 달라 실제 가치가 다릅니다. 내가 쓸 수 있는 범위로 실가치를 낮춰 보세요.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec">비교</h2>
+        <div class="row">
+          <label class="field"><span class="flabel">배송비</span>
+            <span class="money"><input id="shipping" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><em>원</em></span>
+          </label>
+          <label class="field"><span class="flabel">인터넷 최저가 <i>쿠팡·네이버</i></span>
+            <span class="money"><input id="internet" type="text" inputmode="numeric" placeholder="1,159,000" autocomplete="off"><em>원</em></span>
+          </label>
+        </div>
+        <label class="field"><span class="flabel">상품명 <i>최저가 검색용</i></span>
+          <input id="productName" type="text" placeholder="예: 무선청소기 A200" autocomplete="off">
+        </label>
+        <div class="search-row">
+          <button class="btn sm" id="btnCoupang" type="button" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            쿠팡 상품 검색
+          </button>
+          <button class="btn sm" id="btnNaver" type="button" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            네이버쇼핑 검색
+          </button>
+        </div>
+        <p class="hint micro">검색은 새 탭에서 열리고, <b>이 페이지는 제휴 수수료를 받지 않습니다</b>(파트너스 링크 아님). 입력한 상품명이 해당 쇼핑 플랫폼으로 전달됩니다.</p>
+      </section>
+    </div>
+
+    <!-- ───────── 결과 ───────── -->
+    <section class="result" id="calcResult" aria-live="polite" aria-label="계산 결과">
+      <div class="card-result">
+        <div class="res-glow" aria-hidden="true"></div>
+        <p class="card-label">실제 카드 청구금액</p>
+        <p class="big" id="outCard">0원</p>
+        <p class="card-sub">적립까지 반영한 체감 실구매가 <b id="outEffective">0원</b></p>
+
+        <div class="verdict" id="verdict">방송가를 넣으면 바로 계산됩니다.</div>
+
+        <div class="mini-grid">
+          <div><span>총 할인</span><b id="outSaved">0원</b></div>
+          <div><span>할인율</span><b id="outSavedPct">0%</b></div>
+          <div><span>월 납부액</span><b id="outMonthly">—</b></div>
+        </div>
+
+        <div class="actions no-print">
+          <button class="btn primary sm" id="btnCopy" type="button">결과 복사</button>
+          <button class="btn ghost sm" id="btnPrint2" type="button">인쇄 / PDF</button>
+        </div>
+      </div>
+
+      <div class="card-break">
+        <div class="card-break-head">
+          <h3>계산 과정</h3>
+          <span class="chip">원 단위 버림</span>
+        </div>
+        <table class="break">
+          <tbody>
+            <tr><th>방송가</th><td id="bPrice">0원</td></tr>
+            <tr><th>앱·방송 할인</th><td id="bApp" class="minus">−0원</td></tr>
+            <tr><th>즉시할인</th><td id="bInstant" class="minus">−0원</td></tr>
+            <tr><th>쿠폰</th><td id="bCoupon" class="minus">−0원</td></tr>
+            <tr class="sub"><th>할인 적용 상품금액</th><td id="bGoods">0원</td></tr>
+            <tr><th>배송비</th><td id="bShip">+0원</td></tr>
+            <tr class="sub"><th>최종 결제금액</th><td id="bPayable">0원</td></tr>
+            <tr><th>카드 청구할인</th><td id="bCard" class="minus">−0원</td></tr>
+            <tr class="total"><th>카드 청구금액</th><td id="bCharge">0원</td></tr>
+            <tr><th>적립 실가치</th><td id="bPoints" class="minus">−0원</td></tr>
+            <tr class="total"><th>체감 실구매가</th><td id="bEffective">0원</td></tr>
+          </tbody>
+        </table>
+        <div id="notes" class="notes"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel guide no-print" id="guide">
+    <div class="guide-head">
+      <h2>홈쇼핑 실구매가, 여기서 속습니다</h2>
+      <p>방송은 “정가 199만 → 129만”처럼 숫자를 크게 보여주지만, 실제 카드값은 할인 조건과 적립 가치에 따라 달라집니다.</p>
+    </div>
+    <div class="cards-5">
+      <article class="mini-card"><span class="num">01</span><h3>무이자 할부는 공짜가 아닙니다</h3><p>카드사 무이자 할부는 청구할인·포인트 적립·카드 이벤트가 <b>제외</b>되는 경우가 많습니다. 12개월 무이자로 바꾸면 5% 청구할인과 적립이 사라져 오히려 비쌀 수 있습니다.</p></article>
+      <article class="mini-card"><span class="num">02</span><h3>적립금은 현금이 아닙니다</h3><p>다음 구매 때만 쓸 수 있고 유효기간이 있습니다. 3만원 적립이 3만원의 가치라고 믿으면 실구매가를 착각합니다.</p></article>
+      <article class="mini-card"><span class="num">03</span><h3>방송가와 정가를 섞습니다</h3><p>“정가 199만 → 방송가 129만”에서 기준은 129만입니다. 할인율은 방송가에서 계산해야 실제 할인 폭이 보입니다.</p></article>
+      <article class="mini-card"><span class="num">04</span><h3>할인은 조건이 붙습니다</h3><p>앱 할인은 앱에서만, 카드 할인은 전월실적·최소 결제금액·1인 1회, 쿠폰은 중복 불가가 흔합니다.</p></article>
+      <article class="mini-card"><span class="num">05</span><h3>인터넷 최저가도 조건이 다릅니다</h3><p>쿠팡·네이버 가격에는 카드 청구할인·적립이 붙지 않는 경우가 많고, 반대로 배송·반품 조건이 더 좋을 수 있습니다.</p></article>
+    </div>
+
+    <details class="acc">
+      <summary>계산 규칙 — 숫자가 어떻게 나오나요</summary>
+      <p>① 방송가에서 앱 할인 → 즉시할인 → 쿠폰을 차례로 뺀 뒤 배송비를 더해 <b>결제금액</b>을 냅니다. ② 카드 청구할인은 결제금액의 %로 계산하고 상한·최소 결제금액 조건을 적용합니다(원 단위 버림). ③ 카드 청구금액 = 결제금액 − 청구할인. ④ 적립금은 ‘적립금 × 실가치 %’만 빼서 <b>체감 실구매가</b>를 냅니다. ⑤ 무이자 할부를 고르면 월 납부액을 표시하고, 설정에 따라 청구할인·적립을 0으로 계산합니다. 할인 합계가 방송가보다 크면 0원으로 처리합니다.</p>
+    </details>
+    <details class="acc">
+      <summary>이 페이지가 하지 않는 일</summary>
+      <p>카드사·판매처 약관을 대신 판단하지 않습니다. 실제 청구금액은 카드사 청구서, 적립금은 해당 몰의 적립 내역이 기준입니다. 이 계산기는 구매 판단을 돕는 보조 도구이며, 특정 상품의 구매를 권유하지 않습니다.</p>
+    </details>
+    <details class="acc">
+      <summary>개인정보</summary>
+      <p>계산에 넣은 숫자는 이 브라우저 탭 안에서만 쓰이고, 운영자에게 전송되거나 저장되지 않습니다(쿠키·계정 없음). 새로고침하면 사라집니다. 다만 <b>상품 검색 버튼</b>을 누르면 입력한 상품명이 새 탭의 쿠팡·네이버로 전달되고, 그때는 해당 플랫폼의 개인정보 처리방침이 적용됩니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot no-print">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="mark sm">
+          <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#0d2233"/>
+            <path d="M13.5 11.5h8.2l6.8 6.8-8.2 8.2-6.8-6.8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="17" cy="15" r="1.6" fill="#f0c46a"/>
+            <path d="M20.5 23.5v6.2m0 0-2.6-2.6m2.6 2.6 2.6-2.6" stroke="#f0c46a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <p><b>실구매가</b><br><span>Pickteller의 무료 계산 도구</span></p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>무료 도구</h4>
+          <a href="https://tax.pickteller.com/">환급시계</a>
+          <a href="https://forms.pickteller.com/">1분 서식 자판기</a>
+          <a href="https://care.pickteller.com/">복지용구 본인부담금</a>
+          <a href="https://quote.pickteller.com/">견적·인보이스</a>
+          <a href="https://seller.pickteller.com/">셀러 수수료</a>
+          <a href="https://payout.pickteller.com/">정산 계산기</a>
+        </div>
+        <div>
+          <h4>상품</h4>
+          <a href="https://payhip.com/Pickteller">Payhip</a>
+          <a href="https://hjjcreative7.gumroad.com">Gumroad</a>
+          <a href="https://ko-fi.com/pickteller/shop">Ko-fi</a>
+        </div>
+      </div>
+    </div>
+    <p class="micro">계산 결과는 참고용입니다. 실제 청구금액·적립·할인 조건은 카드사와 판매처 약관을 확인하세요. 이 페이지는 특정 카드사·판매처와 제휴하지 않았습니다.</p>
+  </footer>
+</main>
+
+<div class="sticky-num no-print" id="stickyNum" aria-hidden="true">
+  <div><span>카드 청구금액</span><b id="stickyCard">0원</b></div>
+  <a class="sticky-go" href="#calcResult" aria-label="계산 결과로 이동">결과 보기</a>
+</div>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 실구매가 — 홈쇼핑 실구매가 계산기. 순수 계산 + DOM. 외부 요청 없음. */
+(function () {
+  'use strict';
+
+  var won = function (n) {
+    n = Math.round(n || 0);
+    var sign = n < 0 ? '−' : '';
+    return sign + Math.abs(n).toLocaleString('ko-KR') + '원';
+  };
+  var digits = function (v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); };
+  var decimal = function (v) {
+    var s = String(v == null ? '' : v).replace(/[^\d.]/g, '');
+    var i = s.indexOf('.');
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+    return s;
+  };
+  var clamp = function (n, lo, hi) { return Math.min(hi, Math.max(lo, n || 0)); };
+  /* 퍼센트(소수 둘째 자리까지)를 정수 스케일로 바꿔 원 단위 버림 — 부동소수점 오차 방지 */
+  var pctOf = function (base, pct) {
+    var scaled = Math.round((pct || 0) * 100); // 1.13% → 113
+    return Math.floor(base * scaled / 10000);
+  };
+
+  /* ───────── 순수 계산 ───────── */
+  function calc(s) {
+    var price = Math.max(0, s.price || 0);
+    var appRate = clamp(s.appMode === 'pct' ? (s.appVal || 0) : 0, 0, 100);
+    var appDisc = s.appMode === 'pct'
+      ? pctOf(price, appRate)
+      : Math.min(Math.max(0, s.appVal || 0), price);
+    var afterApp = Math.max(0, price - appDisc);
+
+    var instantDisc = Math.min(Math.max(0, s.instant || 0), afterApp);
+    var afterInstant = afterApp - instantDisc;
+    var couponDisc = Math.min(Math.max(0, s.coupon || 0), afterInstant);
+    var goods = afterInstant - couponDisc;
+
+    var shipping = Math.max(0, s.shipping || 0);
+    var payable = goods + shipping;
+
+    var months = Math.max(1, s.months || 1);
+    var installment = months > 1;
+    var excludeCard = installment && !!s.excludeCard;
+    var excludePoints = installment && !!s.excludePoints;
+
+    var cardBase = s.cardOnShipping ? payable : goods;
+    var cardRate = clamp(s.cardRate || 0, 0, 100);
+    var cardDiscRaw = pctOf(cardBase, cardRate);
+    var capApplied = (s.cardCap || 0) > 0 && cardDiscRaw > s.cardCap;
+    var cardDiscCapped = capApplied ? s.cardCap : cardDiscRaw;
+    var meetsMin = (s.cardMin || 0) <= 0 || cardBase >= s.cardMin;
+    var cardDisc = (excludeCard || !meetsMin) ? 0 : cardDiscCapped;
+    var cardCharge = Math.max(0, payable - cardDisc);
+
+    var pointsValuePct = clamp(s.pointsValuePct == null ? 100 : s.pointsValuePct, 0, 100);
+    var pointsWorth = excludePoints ? 0 : Math.floor(Math.max(0, s.points || 0) * pointsValuePct / 100);
+    var pointsCapped = pointsWorth > cardCharge;
+    var effective = Math.max(0, cardCharge - pointsWorth);
+
+    var diff = price - effective;              // 방송가 대비 실제 차이(음수면 더 나감)
+    var savedPct = price > 0 ? diff / price * 100 : 0;
+
+    var monthly = cardCharge / months;
+
+    var cmp = null;
+    var internet = Math.max(0, s.internet || 0);
+    if (internet > 0 && price > 0) {
+      var d = internet - effective;
+      cmp = {
+        diff: d,
+        pct: internet > 0 ? Math.abs(d) / internet * 100 : 0,
+        cheaper: d > 0 ? 'homeshop' : (d < 0 ? 'internet' : 'same')
+      };
+    }
+
+    var discard = (excludeCard ? (meetsMin ? cardDiscCapped : 0) : 0) + pointsWorth;
+
+    var notes = [];
+    if (price === 0) notes.push({ t: 'info', m: '방송가를 넣으면 계산이 시작됩니다.' });
+    if (price > 0 && appDisc + instantDisc + couponDisc > price) {
+      notes.push({ t: 'warn', m: '할인 합계가 방송가보다 큽니다. 할인 금액을 확인하세요(0원으로 처리).' });
+    }
+    if (appRate > 100 || (s.cardRate || 0) > 100) {
+      notes.push({ t: 'warn', m: '할인율은 0~100%까지만 적용됩니다. 입력값을 확인하세요.' });
+    }
+    if (cardRate > 0 && !meetsMin && !excludeCard) {
+      notes.push({ t: 'warn', m: '청구할인 기준금액(' + won(cardBase) + ')이 최소 결제금액(' + won(s.cardMin) + ')에 못 미쳐 청구할인을 0원으로 계산했습니다.' });
+    }
+    if (capApplied && meetsMin && !excludeCard) {
+      notes.push({ t: 'info', m: '청구할인이 상한(' + won(s.cardCap) + ')에 걸렸습니다. 카드사 ‘이번 구매 적용 가능 한도’를 확인하세요.' });
+    }
+    if (excludeCard || excludePoints) {
+      var what = [excludeCard ? '청구할인' : '', excludePoints ? '적립' : ''].filter(Boolean).join('·');
+      notes.push({ t: 'warn', m: '무이자 ' + months + '개월이라 ' + what + '을 0원으로 계산했습니다. 포기하는 혜택은 ' + won(discard) + '입니다. 카드사 약관을 확인하세요.' });
+    }
+    if (installment && !excludeCard && cardRate > 0) {
+      notes.push({ t: 'info', m: '무이자 할부에서도 카드 청구할인이 유지된다고 보고 계산했습니다. 실제로는 제외되는 경우가 많습니다.' });
+    }
+    if (installment && s.cardOnShipping) {
+      notes.push({ t: 'info', m: '배송비를 청구할인 대상에 포함했습니다. 카드사 행사 기준과 다르면 체크를 끄세요.' });
+    }
+    if ((s.points || 0) > 0 && pointsValuePct < 100 && !excludePoints) {
+      notes.push({ t: 'info', m: '적립금 ' + won(s.points) + '을 실가치 ' + pointsValuePct + '%(' + won(pointsWorth) + ')로 반영했습니다.' });
+    }
+    if (pointsCapped) {
+      notes.push({ t: 'warn', m: '적립 가치가 카드 청구금액보다 커서 체감가를 0원으로 처리했습니다.' });
+    }
+    if (installment) {
+      notes.push({ t: 'info', m: months + '개월 무이자: 총액은 그대로이고 월평균 약 ' + won(Math.ceil(monthly)) + '입니다. 회차별 금액은 카드사 청구 방식에 따라 다를 수 있습니다.' });
+    }
+    if (diff < 0) {
+      notes.push({ t: 'warn', m: '배송비·할부 조건 때문에 방송가보다 ' + won(-diff) + ' 더 나갑니다.' });
+    }
+    if (cmp) {
+      notes.push({ t: 'info', m: '비교는 입력한 인터넷 가격 기준입니다. 배송비·쿠폰·카드 혜택이 반영됐는지, 같은 모델·구성인지 확인하세요.' });
+    }
+
+    return {
+      price: price, appDisc: appDisc, instantDisc: instantDisc, couponDisc: couponDisc,
+      goods: goods, shipping: shipping, payable: payable, cardDisc: cardDisc, cardCharge: cardCharge,
+      pointsWorth: pointsWorth, effective: effective, diff: diff, savedPct: savedPct,
+      months: months, monthly: monthly, monthlyCeil: Math.ceil(monthly), cmp: cmp, notes: notes,
+      meetsMin: meetsMin, excludeCard: excludeCard, excludePoints: excludePoints,
+      installment: installment, discard: discard, cardBase: cardBase
+    };
+  }
+
+  /* ───────── DOM ───────── */
+  var $ = function (id) { return document.getElementById(id); };
+  var appMode = 'pct';
+  var badInput = false;
+
+  function readState() {
+    return {
+      price: Number(digits($('price').value)) || 0,
+      appMode: appMode,
+      appVal: appMode === 'pct' ? (parseFloat(decimal($('appVal').value)) || 0) : (Number(digits($('appVal').value)) || 0),
+      instant: Number(digits($('instant').value)) || 0,
+      coupon: Number(digits($('coupon').value)) || 0,
+      cardRate: parseFloat(decimal($('cardRate').value)) || 0,
+      cardCap: Number(digits($('cardCap').value)) || 0,
+      cardMin: Number(digits($('cardMin').value)) || 0,
+      cardOnShipping: $('cardOnShipping').checked,
+      months: Number($('months').value) || 1,
+      excludeCard: $('excludeCard').checked,
+      excludePoints: $('excludePoints').checked,
+      points: Number(digits($('points').value)) || 0,
+      pointsValuePct: Number($('pointsValue').value),
+      shipping: Number(digits($('shipping').value)) || 0,
+      internet: Number(digits($('internet').value)) || 0
+    };
+  }
+
+  var lastCard = null;
+  function render() {
+    var s = readState();
+    var r = calc(s);
+
+    var cardEl = $('outCard');
+    cardEl.textContent = won(r.cardCharge);
+    if (lastCard !== null && lastCard !== r.cardCharge) {
+      cardEl.classList.add('bump');
+      setTimeout(function () { cardEl.classList.remove('bump'); }, 420);
+    }
+    lastCard = r.cardCharge;
+
+    $('outEffective').textContent = won(r.effective);
+    $('outSaved').textContent = won(Math.max(0, r.diff));
+    $('outSavedPct').textContent = r.price > 0 ? (r.diff >= 0 ? r.savedPct.toFixed(1) + '%' : '추가 비용') : '0%';
+    $('outMonthly').textContent = r.installment ? '약 ' + won(r.monthlyCeil) : '일시불';
+    $('stickyCard').textContent = won(r.cardCharge);
+
+    $('bPrice').textContent = won(r.price);
+    $('bApp').textContent = '−' + won(r.appDisc);
+    $('bInstant').textContent = '−' + won(r.instantDisc);
+    $('bCoupon').textContent = '−' + won(r.couponDisc);
+    $('bGoods').textContent = won(r.goods);
+    $('bShip').textContent = '+' + won(r.shipping);
+    $('bPayable').textContent = won(r.payable);
+    $('bCard').textContent = '−' + won(r.cardDisc);
+    $('bCharge').textContent = won(r.cardCharge);
+    $('bPoints').textContent = '−' + won(r.pointsWorth);
+    $('bEffective').textContent = won(r.effective);
+
+    var v = $('verdict');
+    v.className = 'verdict';
+    if (!r.cmp) {
+      v.textContent = r.price > 0
+        ? '인터넷 가격을 넣으면 예상 체감가와 비교합니다.'
+        : '방송가를 넣으면 바로 계산됩니다.';
+    } else if (r.cmp.cheaper === 'homeshop') {
+      v.className = 'verdict good';
+      v.textContent = '입력한 인터넷 가격보다 예상 체감가가 ' + won(r.cmp.diff) + ' 낮습니다 · 인터넷 가격 대비 ' + r.cmp.pct.toFixed(1) + '%';
+    } else if (r.cmp.cheaper === 'internet') {
+      v.className = 'verdict bad';
+      v.textContent = '입력한 인터넷 가격보다 예상 체감가가 ' + won(-r.cmp.diff) + ' 높습니다 · 인터넷 가격 대비 ' + r.cmp.pct.toFixed(1) + '%';
+    } else {
+      v.textContent = '입력한 인터넷 가격과 예상 체감가가 같습니다. 배송·반품 조건을 비교하세요.';
+    }
+
+    var box = $('notes');
+    box.innerHTML = '';
+    r.notes.forEach(function (n) {
+      var d = document.createElement('div');
+      d.className = 'note ' + (n.t === 'info' ? 'info' : n.t === 'ok' ? 'ok' : '');
+      d.textContent = n.m;
+      box.appendChild(d);
+    });
+    if (badInput) {
+      var b = document.createElement('div');
+      b.className = 'note';
+      b.textContent = '음수·소수는 금액 칸에 넣을 수 없습니다. 숫자만 입력해 주세요.';
+      box.insertBefore(b, box.firstChild);
+    }
+
+    var name = $('productName').value.trim();
+    $('btnCoupang').disabled = !name;
+    $('btnNaver').disabled = !name;
+
+    return r;
+  }
+
+  /* ───────── 입력 포맷 ───────── */
+  function bindMoney(id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var raw = el.value;
+      if (/[-.]/.test(raw)) badInput = true;
+      var end = el.selectionStart === el.value.length;
+      var d = digits(raw);
+      el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+      if (end) el.setSelectionRange(el.value.length, el.value.length);
+      render();
+    });
+  }
+  ['price', 'instant', 'coupon', 'cardCap', 'cardMin', 'points', 'shipping', 'internet'].forEach(bindMoney);
+
+  ['appVal', 'cardRate'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      var caretEnd = el.selectionStart === el.value.length;
+      if (id === 'appVal' && appMode === 'won') {
+        var d = digits(el.value);
+        el.value = d ? Number(d).toLocaleString('ko-KR') : '';
+      } else {
+        el.value = decimal(el.value);
+      }
+      if (caretEnd) el.setSelectionRange(el.value.length, el.value.length);
+      render();
+    });
+  });
+
+  ['months', 'pointsValue'].forEach(function (id) { $(id).addEventListener('change', render); });
+  ['excludeCard', 'excludePoints', 'cardOnShipping'].forEach(function (id) {
+    if ($(id)) $(id).addEventListener('change', render);
+  });
+  $('productName').addEventListener('input', render);
+
+  document.querySelectorAll('.seg-b').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.seg-b').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      appMode = b.getAttribute('data-mode');
+      $('appUnit').textContent = appMode === 'pct' ? '%' : '원';
+      $('appVal').value = '';
+      $('appVal').placeholder = appMode === 'pct' ? '10' : '100,000';
+      render();
+    });
+  });
+
+  /* ───────── 예시·초기화·복사·인쇄 ───────── */
+  function setMoney(id, v) { $(id).value = v ? Number(v).toLocaleString('ko-KR') : ''; }
+
+  $('btnExample').addEventListener('click', function () {
+    badInput = false;
+    appMode = 'pct';
+    document.querySelectorAll('.seg-b').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-mode') === 'pct'); });
+    $('appUnit').textContent = '%';
+    setMoney('price', 1290000);
+    $('appVal').value = '10';
+    setMoney('instant', 50000);
+    setMoney('coupon', 30000);
+    $('cardRate').value = '5';
+    setMoney('cardCap', 30000);
+    setMoney('cardMin', 0);
+    $('cardOnShipping').checked = false;
+    setMoney('points', 32450);
+    $('pointsValue').value = '80';
+    $('months').value = '12';
+    $('excludeCard').checked = true;
+    $('excludePoints').checked = true;
+    setMoney('shipping', 0);
+    setMoney('internet', 1159000);
+    $('productName').value = '';
+    render();
+    toast('예시 숫자를 채웠습니다. 값만 바꿔 보세요.');
+  });
+
+  $('btnReset').addEventListener('click', function () {
+    badInput = false;
+    ['price', 'appVal', 'instant', 'coupon', 'cardRate', 'cardCap', 'cardMin', 'points', 'shipping', 'internet', 'productName'].forEach(function (id) { $(id).value = ''; });
+    $('pointsValue').value = '80';
+    $('months').value = '1';
+    $('excludeCard').checked = true;
+    $('excludePoints').checked = true;
+    $('cardOnShipping').checked = false;
+    render();
+  });
+
+  function summary() {
+    var s = readState(), r = calc(s);
+    var lines = [
+      '홈쇼핑 실구매가 계산 결과',
+      '방송가 ' + won(r.price),
+      '앱·방송 할인 −' + won(r.appDisc),
+      '즉시할인 −' + won(r.instantDisc),
+      '쿠폰 −' + won(r.couponDisc),
+      '할인 적용 상품금액 ' + won(r.goods),
+      '배송비 +' + won(r.shipping),
+      '최종 결제금액 ' + won(r.payable),
+      '카드 청구할인 −' + won(r.cardDisc) + (r.excludeCard ? ' (무이자 할부로 제외)' : ''),
+      '→ 예상 카드 청구금액 ' + won(r.cardCharge),
+      '적립 실가치 −' + won(r.pointsWorth) + (r.excludePoints ? ' (무이자 할부로 제외)' : ''),
+      '→ 체감 실구매가 ' + won(r.effective),
+      '방송가 대비 ' + (r.diff >= 0 ? won(r.diff) + ' 절약(' + (r.price ? r.savedPct.toFixed(1) : '0') + '%)' : won(-r.diff) + ' 추가'),
+      r.installment ? '무이자 ' + r.months + '개월 · 월평균 약 ' + won(r.monthlyCeil) : '일시불',
+      r.cmp ? (r.cmp.cheaper === 'homeshop' ? '입력한 인터넷 가격보다 ' + won(r.cmp.diff) + ' 낮음' : r.cmp.cheaper === 'internet' ? '입력한 인터넷 가격보다 ' + won(-r.cmp.diff) + ' 높음' : '입력한 인터넷 가격과 같음') : '',
+      '',
+      '입력한 조건을 산술적으로 합산한 예상치입니다. 실제 청구금액·적립은 카드사·판매처 약관이 기준입니다.',
+      '— 실구매가 (pickteller.com)'
+    ];
+    return lines.filter(Boolean).join('\n');
+  }
+
+  $('btnCopy').addEventListener('click', function () { copyText(summary()); });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('복사했습니다'); }, fallback);
+    } else fallback();
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('복사했습니다'); } catch (e) { toast('복사가 막혔습니다. 직접 선택해 주세요.'); }
+      document.body.removeChild(t);
+    }
+  }
+
+  var printTitle = document.title;
+  function doPrint() {
+    document.title = '홈쇼핑 실구매가 계산 결과';
+    window.print();
+    setTimeout(function () { document.title = printTitle; }, 800);
+  }
+  $('btnPrint').addEventListener('click', doPrint);
+  $('btnPrint2').addEventListener('click', doPrint);
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+
+  function searchUrl(base, name) { return base + encodeURIComponent(name); }
+  $('btnCoupang').addEventListener('click', function () {
+    var n = $('productName').value.trim();
+    if (!n) return;
+    window.open(searchUrl('https://www.coupang.com/np/search?q=', n), '_blank', 'noopener');
+  });
+  $('btnNaver').addEventListener('click', function () {
+    var n = $('productName').value.trim();
+    if (!n) return;
+    window.open(searchUrl('https://search.shopping.naver.com/search/all?query=', n), '_blank', 'noopener');
+  });
+
+  /* 테스트용 노출 */
+  window.__calc = calc;
+  window.__readState = readState;
+  window.__render = render;
+
+  render();
+})();
+
+</script>
+</body>
+</html>
