@@ -229,6 +229,8 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
 /* ── print ── */
 @media print{
   body{background:#fff;font-size:11.5px}
+  .print-only{display:block!important}
+  .print-note{margin-top:12px;font-size:10px;color:#444;line-height:1.5}
   .no-print,.topbar,.hero,.col-input,.sticky-num,.toast,.guide,.foot{display:none!important}
   .layout{display:block;padding:0}
   .result{position:static;gap:10px}
@@ -282,7 +284,7 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     <div class="trust">
       <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> 회원가입 없음</span>
       <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 계산값 서버 전송 0</span>
-      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-2 6h4zM19 8l-2 6h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 카드 청구서 기준</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 8l-2 6h4zM19 8l-2 6h4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 입력 조건 기준</span>
     </div>
   </section>
 
@@ -310,7 +312,7 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
 
         <div class="row">
           <label class="field">
-            <span class="flabel">앱·방송 할인</span>
+            <span class="flabel">앱·방송 할인 <i>방송가 기준 %</i></span>
             <span class="money"><input id="appVal" type="text" inputmode="decimal" placeholder="10" autocomplete="off"><em id="appUnit">%</em></span>
           </label>
           <div class="seg" role="group" aria-label="앱 할인 단위">
@@ -374,7 +376,7 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
       <section class="panel">
         <h2 class="sec">적립금</h2>
         <div class="row">
-          <label class="field"><span class="flabel">적립금 <i>포인트·마일리지</i></span>
+          <label class="field"><span class="flabel">적립 <i>카드 포인트·마일리지</i></span>
             <span class="money"><input id="points" type="text" inputmode="numeric" placeholder="32,450" autocomplete="off"><em>원</em></span>
           </label>
           <label class="field"><span class="flabel">실가치</span>
@@ -386,20 +388,20 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
             </select></span>
           </label>
         </div>
-        <p class="hint">적립금은 종류에 따라 현금화 가능 여부·사용처·유효기간이 달라 실제 가치가 다릅니다. 내가 쓸 수 있는 범위로 실가치를 낮춰 보세요.</p>
+        <p class="hint">카드 포인트·마일리지는 사용처·기한이 제한되는 경우가 많습니다. 쇼핑몰 자체 적립금은 무이자 할부에서도 유지될 수 있으니, 그때는 ‘적립 제외’를 끄고 입력하세요.</p>
       </section>
 
       <section class="panel">
         <h2 class="sec">비교</h2>
         <div class="row">
-          <label class="field"><span class="flabel">배송비</span>
+          <label class="field"><span class="flabel">홈쇼핑 배송비</span>
             <span class="money"><input id="shipping" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><em>원</em></span>
           </label>
-          <label class="field"><span class="flabel">인터넷 최저가 <i>쿠팡·네이버</i></span>
+          <label class="field"><span class="flabel">인터넷 가격 <i>배송비 포함 금액으로 입력</i></span>
             <span class="money"><input id="internet" type="text" inputmode="numeric" placeholder="1,159,000" autocomplete="off"><em>원</em></span>
           </label>
         </div>
-        <label class="field"><span class="flabel">상품명 <i>최저가 검색용</i></span>
+        <label class="field"><span class="flabel">상품명 <i>상품 검색용</i></span>
           <input id="productName" type="text" placeholder="예: 무선청소기 A200" autocomplete="off">
         </label>
         <div class="search-row">
@@ -420,15 +422,15 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     <section class="result" id="calcResult" aria-live="polite" aria-label="계산 결과">
       <div class="card-result">
         <div class="res-glow" aria-hidden="true"></div>
-        <p class="card-label">실제 카드 청구금액</p>
+        <p class="card-label">예상 카드 청구금액</p>
         <p class="big" id="outCard">0원</p>
         <p class="card-sub">적립까지 반영한 체감 실구매가 <b id="outEffective">0원</b></p>
 
         <div class="verdict" id="verdict">방송가를 넣으면 바로 계산됩니다.</div>
 
         <div class="mini-grid">
-          <div><span>총 할인</span><b id="outSaved">0원</b></div>
-          <div><span>할인율</span><b id="outSavedPct">0%</b></div>
+          <div><span>방송가 대비 절감</span><b id="outSaved">0원</b></div>
+          <div><span>절감률(적립 포함)</span><b id="outSavedPct">0%</b></div>
           <div><span>월 납부액</span><b id="outMonthly">—</b></div>
         </div>
 
@@ -465,13 +467,13 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
 
   <section class="panel guide no-print" id="guide">
     <div class="guide-head">
-      <h2>홈쇼핑 실구매가, 여기서 속습니다</h2>
-      <p>방송은 “정가 199만 → 129만”처럼 숫자를 크게 보여주지만, 실제 카드값은 할인 조건과 적립 가치에 따라 달라집니다.</p>
+      <h2>홈쇼핑 가격, 이 5가지를 확인하세요</h2>
+      <p>방송은 “정가 199만 → 129만”처럼 숫자를 크게 보여줍니다. 내 카드값은 할인 조건과 적립 가치에 따라 달라지니, 아래 항목을 확인하세요.</p>
     </div>
     <div class="cards-5">
-      <article class="mini-card"><span class="num">01</span><h3>무이자 할부는 공짜가 아닙니다</h3><p>카드사 무이자 할부는 청구할인·포인트 적립·카드 이벤트가 <b>제외</b>되는 경우가 많습니다. 12개월 무이자로 바꾸면 5% 청구할인과 적립이 사라져 오히려 비쌀 수 있습니다.</p></article>
-      <article class="mini-card"><span class="num">02</span><h3>적립금은 현금이 아닙니다</h3><p>다음 구매 때만 쓸 수 있고 유효기간이 있습니다. 3만원 적립이 3만원의 가치라고 믿으면 실구매가를 착각합니다.</p></article>
-      <article class="mini-card"><span class="num">03</span><h3>방송가와 정가를 섞습니다</h3><p>“정가 199만 → 방송가 129만”에서 기준은 129만입니다. 할인율은 방송가에서 계산해야 실제 할인 폭이 보입니다.</p></article>
+      <article class="mini-card"><span class="num">01</span><h3>무이자 할부는 공짜가 아닙니다</h3><p>카드사 무이자 할부는 청구할인·포인트 적립이 <b>제외될 수 있습니다</b>. 12개월 무이자로 바꾸면 5% 청구할인과 적립을 포기하게 되어 오히려 비쌀 수 있습니다.</p></article>
+      <article class="mini-card"><span class="num">02</span><h3>적립은 현금이 아닙니다</h3><p>사용처·기한이 제한되는 경우가 많습니다. 3만원 적립이 3만원의 가치라고 믿으면 실구매가를 착각합니다.</p></article>
+      <article class="mini-card"><span class="num">03</span><h3>방송가와 정가, 어느 쪽 기준인지</h3><p>“정가 199만 → 방송가 129만”에서 기준은 129만입니다. 할인율을 계산할 때 어느 가격에 붙은 %인지 확인하세요.</p></article>
       <article class="mini-card"><span class="num">04</span><h3>할인은 조건이 붙습니다</h3><p>앱 할인은 앱에서만, 카드 할인은 전월실적·최소 결제금액·1인 1회, 쿠폰은 중복 불가가 흔합니다.</p></article>
       <article class="mini-card"><span class="num">05</span><h3>인터넷 최저가도 조건이 다릅니다</h3><p>쿠팡·네이버 가격에는 카드 청구할인·적립이 붙지 않는 경우가 많고, 반대로 배송·반품 조건이 더 좋을 수 있습니다.</p></article>
     </div>
@@ -530,6 +532,8 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
   <a class="sticky-go" href="#calcResult" aria-label="계산 결과로 이동">결과 보기</a>
 </div>
 
+<div class="print-only print-note">참고용 산술 결과입니다. 실제 청구금액·적립·할인 조건은 카드사와 판매처 약관이 기준입니다. · 실구매가 (pickteller.com)</div>
+
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -559,10 +563,10 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
   /* ───────── 순수 계산 ───────── */
   function calc(s) {
     var price = Math.max(0, s.price || 0);
-    var appRate = clamp(s.appMode === 'pct' ? (s.appVal || 0) : 0, 0, 100);
-    var appDisc = s.appMode === 'pct'
-      ? pctOf(price, appRate)
-      : Math.min(Math.max(0, s.appVal || 0), price);
+    var appRateRaw = s.appMode === 'pct' ? (s.appVal || 0) : 0;
+    var appRate = clamp(appRateRaw, 0, 100);
+    var appDiscRaw = s.appMode === 'pct' ? pctOf(price, appRateRaw) : Math.max(0, s.appVal || 0);
+    var appDisc = s.appMode === 'pct' ? Math.min(appDiscRaw, price) : Math.min(appDiscRaw, price);
     var afterApp = Math.max(0, price - appDisc);
 
     var instantDisc = Math.min(Math.max(0, s.instant || 0), afterApp);
@@ -588,7 +592,8 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     var cardCharge = Math.max(0, payable - cardDisc);
 
     var pointsValuePct = clamp(s.pointsValuePct == null ? 100 : s.pointsValuePct, 0, 100);
-    var pointsWorth = excludePoints ? 0 : Math.floor(Math.max(0, s.points || 0) * pointsValuePct / 100);
+    var pointsWorthRaw = Math.floor(Math.max(0, s.points || 0) * pointsValuePct / 100);
+    var pointsWorth = excludePoints ? 0 : pointsWorthRaw;
     var pointsCapped = pointsWorth > cardCharge;
     var effective = Math.max(0, cardCharge - pointsWorth);
 
@@ -600,22 +605,24 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     var cmp = null;
     var internet = Math.max(0, s.internet || 0);
     if (internet > 0 && price > 0) {
-      var d = internet - effective;
+      var dCard = internet - cardCharge;   // 카드 청구금액 기준(현금)
+      var dEff = internet - effective;     // 적립 실가치 포함(보조)
       cmp = {
-        diff: d,
-        pct: internet > 0 ? Math.abs(d) / internet * 100 : 0,
-        cheaper: d > 0 ? 'homeshop' : (d < 0 ? 'internet' : 'same')
+        diff: dCard,
+        diffEff: dEff,
+        pct: internet > 0 ? Math.abs(dCard) / internet * 100 : 0,
+        cheaper: dCard > 0 ? 'homeshop' : (dCard < 0 ? 'internet' : 'same')
       };
     }
 
-    var discard = (excludeCard ? (meetsMin ? cardDiscCapped : 0) : 0) + pointsWorth;
+    var discard = (excludeCard ? (meetsMin ? cardDiscCapped : 0) : 0) + (excludePoints ? pointsWorthRaw : 0);
 
     var notes = [];
     if (price === 0) notes.push({ t: 'info', m: '방송가를 넣으면 계산이 시작됩니다.' });
-    if (price > 0 && appDisc + instantDisc + couponDisc > price) {
+    if (price > 0 && appDiscRaw + Math.max(0, s.instant || 0) + Math.max(0, s.coupon || 0) > price) {
       notes.push({ t: 'warn', m: '할인 합계가 방송가보다 큽니다. 할인 금액을 확인하세요(0원으로 처리).' });
     }
-    if (appRate > 100 || (s.cardRate || 0) > 100) {
+    if (appRateRaw > 100 || (s.cardRate || 0) > 100) {
       notes.push({ t: 'warn', m: '할인율은 0~100%까지만 적용됩니다. 입력값을 확인하세요.' });
     }
     if (cardRate > 0 && !meetsMin && !excludeCard) {
@@ -626,7 +633,7 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     }
     if (excludeCard || excludePoints) {
       var what = [excludeCard ? '청구할인' : '', excludePoints ? '적립' : ''].filter(Boolean).join('·');
-      notes.push({ t: 'warn', m: '무이자 ' + months + '개월이라 ' + what + '을 0원으로 계산했습니다. 포기하는 혜택은 ' + won(discard) + '입니다. 카드사 약관을 확인하세요.' });
+      notes.push({ t: 'warn', m: '무이자 ' + months + '개월이라 ' + what + '을 0원으로 계산했습니다. 제외되는 혜택은 ' + won(discard) + '입니다. 카드사 약관을 확인하세요.' });
     }
     if (installment && !excludeCard && cardRate > 0) {
       notes.push({ t: 'info', m: '무이자 할부에서도 카드 청구할인이 유지된다고 보고 계산했습니다. 실제로는 제외되는 경우가 많습니다.' });
@@ -644,7 +651,7 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
       notes.push({ t: 'info', m: months + '개월 무이자: 총액은 그대로이고 월평균 약 ' + won(Math.ceil(monthly)) + '입니다. 회차별 금액은 카드사 청구 방식에 따라 다를 수 있습니다.' });
     }
     if (diff < 0) {
-      notes.push({ t: 'warn', m: '배송비·할부 조건 때문에 방송가보다 ' + won(-diff) + ' 더 나갑니다.' });
+      notes.push({ t: 'warn', m: '배송비가 할인보다 커서 방송가보다 ' + won(-diff) + ' 더 나갑니다.' });
     }
     if (cmp) {
       notes.push({ t: 'info', m: '비교는 입력한 인터넷 가격 기준입니다. 배송비·쿠폰·카드 혜택이 반영됐는지, 같은 모델·구성인지 확인하세요.' });
@@ -723,14 +730,12 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
       v.textContent = r.price > 0
         ? '인터넷 가격을 넣으면 예상 체감가와 비교합니다.'
         : '방송가를 넣으면 바로 계산됩니다.';
-    } else if (r.cmp.cheaper === 'homeshop') {
-      v.className = 'verdict good';
-      v.textContent = '입력한 인터넷 가격보다 예상 체감가가 ' + won(r.cmp.diff) + ' 낮습니다 · 인터넷 가격 대비 ' + r.cmp.pct.toFixed(1) + '%';
-    } else if (r.cmp.cheaper === 'internet') {
-      v.className = 'verdict bad';
-      v.textContent = '입력한 인터넷 가격보다 예상 체감가가 ' + won(-r.cmp.diff) + ' 높습니다 · 인터넷 가격 대비 ' + r.cmp.pct.toFixed(1) + '%';
     } else {
-      v.textContent = '입력한 인터넷 가격과 예상 체감가가 같습니다. 배송·반품 조건을 비교하세요.';
+      var base = '입력값 기준: 카드 청구금액이 입력한 인터넷 가격보다 ' +
+        (r.cmp.diff > 0 ? won(r.cmp.diff) + ' 낮습니다' : r.cmp.diff < 0 ? won(-r.cmp.diff) + ' 높습니다' : '같습니다');
+      var pctTxt = r.cmp.diff === 0 ? '' : ' (인터넷 가격의 ' + r.cmp.pct.toFixed(1) + '%)';
+      var effTxt = ' · 적립 실가치까지 빼면 ' + (r.cmp.diffEff > 0 ? won(r.cmp.diffEff) + ' 낮음' : r.cmp.diffEff < 0 ? won(-r.cmp.diffEff) + ' 높음' : '같음');
+      v.textContent = base + pctTxt + effTxt;
     }
 
     var box = $('notes');
@@ -744,7 +749,7 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     if (badInput) {
       var b = document.createElement('div');
       b.className = 'note';
-      b.textContent = '음수·소수는 금액 칸에 넣을 수 없습니다. 숫자만 입력해 주세요.';
+      b.textContent = '숫자만 입력할 수 있습니다. 음수·소수·‘만/천’ 같은 단위는 숫자로 바꿔 주세요.';
       box.insertBefore(b, box.firstChild);
     }
 
@@ -760,7 +765,9 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
     var el = $(id);
     el.addEventListener('input', function () {
       var raw = el.value;
-      if (/[-.]/.test(raw)) badInput = true;
+      el.dataset.bad = /[^0-9,\s]/.test(raw) ? '1' : '';
+      badInput = ['price', 'instant', 'coupon', 'cardCap', 'cardMin', 'points', 'shipping', 'internet']
+        .some(function (k) { return $(k).dataset.bad === '1'; });
       var end = el.selectionStart === el.value.length;
       var d = digits(raw);
       el.value = d ? Number(d).toLocaleString('ko-KR') : '';
@@ -854,12 +861,12 @@ table.break tr.total th,table.break tr.total td{font-weight:800;color:var(--bran
       '배송비 +' + won(r.shipping),
       '최종 결제금액 ' + won(r.payable),
       '카드 청구할인 −' + won(r.cardDisc) + (r.excludeCard ? ' (무이자 할부로 제외)' : ''),
-      '→ 예상 카드 청구금액 ' + won(r.cardCharge),
+      '→ 예상 카드 청구금액 ' + won(r.cardCharge) + ' (입력 조건 기준)',
       '적립 실가치 −' + won(r.pointsWorth) + (r.excludePoints ? ' (무이자 할부로 제외)' : ''),
       '→ 체감 실구매가 ' + won(r.effective),
       '방송가 대비 ' + (r.diff >= 0 ? won(r.diff) + ' 절약(' + (r.price ? r.savedPct.toFixed(1) : '0') + '%)' : won(-r.diff) + ' 추가'),
       r.installment ? '무이자 ' + r.months + '개월 · 월평균 약 ' + won(r.monthlyCeil) : '일시불',
-      r.cmp ? (r.cmp.cheaper === 'homeshop' ? '입력한 인터넷 가격보다 ' + won(r.cmp.diff) + ' 낮음' : r.cmp.cheaper === 'internet' ? '입력한 인터넷 가격보다 ' + won(-r.cmp.diff) + ' 높음' : '입력한 인터넷 가격과 같음') : '',
+      r.cmp ? '카드 청구금액 기준: 입력한 인터넷 가격보다 ' + (r.cmp.diff >= 0 ? won(r.cmp.diff) + ' 낮음' : won(-r.cmp.diff) + ' 높음') + ' / 적립 실가치 포함: ' + (r.cmp.diffEff >= 0 ? won(r.cmp.diffEff) + ' 낮음' : won(-r.cmp.diffEff) + ' 높음') : '',
       '',
       '입력한 조건을 산술적으로 합산한 예상치입니다. 실제 청구금액·적립은 카드사·판매처 약관이 기준입니다.',
       '— 실구매가 (pickteller.com)'
