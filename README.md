@@ -3,7 +3,7 @@
 방송가에서 시작해 **실제 카드 청구금액**과 **적립까지 반영한 체감 실구매가**를 3초에 계산하는 정적 웹 도구입니다.
 서버·DB·쿠키·저장이 없고, 모든 계산은 브라우저 안에서 끝납니다.
 
-- 라이브: https://hjj33776-lgtm.github.io/homeshop-calc/ (도메인 연결 후 `https://homeshop.pickteller.com/`)
+- 라이브: https://homeshop.pickteller.com/ (도메인 연결 후 `https://homeshop.pickteller.com/`)
 - 만든 곳: Pickteller (https://pickteller.com)
 
 ## 기능

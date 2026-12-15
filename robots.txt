@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hjj33776-lgtm.github.io/homeshop-calc/sitemap.xml
+Sitemap: https://homeshop.pickteller.com/sitemap.xml
